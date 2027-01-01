@@ -9,6 +9,9 @@
 # HTTPS へ統一
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # www 付きは mtgs.jp に統一（canonical・フォームの送信元と合わせる）
+  RewriteCond %{HTTP_HOST} ^www\.mtgs\.jp$ [NC]
+  RewriteRule ^ https://mtgs.jp%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} off
   # SSL を手前のプロキシで処理するサーバーでのリダイレクトの無限ループを防ぐ
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
